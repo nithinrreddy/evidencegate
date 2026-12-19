@@ -1,6 +1,8 @@
 
 # EvidenceGate
 
+[![CI](https://github.com/nithinrreddy/evidencegate/actions/workflows/ci.yml/badge.svg)](https://github.com/nithinrreddy/evidencegate/actions/workflows/ci.yml)
+
 Hallucination detection and selective answering for RAG systems.
 
 I started this project with a simple question: can we identify
