@@ -1,0 +1,3 @@
+method,roc_auc,average_precision
+Generator Identity Only,0.7330140171138059,0.4965837283573881
+Learned Classical Detector,0.8148496512603827,0.6940941077931605
