@@ -1,0 +1,3 @@
+dataset,threshold,total_responses,accepted_responses,abstained_responses,coverage,accepted_hallucination_rate,accepted_hallucinations
+Policy selection partition,0.3647959878190178,593,334,259,0.5632377740303541,0.09880239520958084,33
+Validation partition,0.3647959878190178,971,628,343,0.646755921730175,0.1735668789808917,109

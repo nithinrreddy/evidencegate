@@ -1,0 +1,6 @@
+{
+  "target_risk": 0.1,
+  "threshold": 0.3647959878190178,
+  "minimum_accepted": 50,
+  "random_seed": 42
+}
