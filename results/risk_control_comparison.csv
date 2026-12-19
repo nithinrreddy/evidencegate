@@ -1,0 +1,22 @@
+policy,generator,responses,accepted,abstained,coverage,hallucinations,accepted_risk
+Global,gpt-3.5-turbo-0613,157,151,6,0.9617834394904459,13,0.08609271523178808
+Global,gpt-4-0613,158,157,1,0.9936708860759493,7,0.044585987261146494
+Global,llama-2-13b-chat,167,75,92,0.4491017964071856,21,0.28
+Global,llama-2-70b-chat,167,82,85,0.49101796407185627,15,0.18292682926829268
+Global,llama-2-7b-chat,164,57,107,0.3475609756097561,23,0.40350877192982454
+Global,mistral-7B-instruct,158,106,52,0.6708860759493671,30,0.2830188679245283
+Global,ALL,971,628,343,0.646755921730175,109,0.1735668789808917
+Generator Specific,gpt-3.5-turbo-0613,157,157,0,1.0,14,0.08917197452229299
+Generator Specific,gpt-4-0613,158,158,0,1.0,7,0.04430379746835443
+Generator Specific,llama-2-13b-chat,167,0,167,0.0,0,
+Generator Specific,llama-2-70b-chat,167,0,167,0.0,0,
+Generator Specific,llama-2-7b-chat,164,0,164,0.0,0,
+Generator Specific,mistral-7B-instruct,158,0,158,0.0,0,
+Generator Specific,ALL,971,315,656,0.32440782698249226,21,0.06666666666666667
+Conservative,gpt-3.5-turbo-0613,157,0,157,0.0,0,
+Conservative,gpt-4-0613,158,0,158,0.0,0,
+Conservative,llama-2-13b-chat,167,0,167,0.0,0,
+Conservative,llama-2-70b-chat,167,0,167,0.0,0,
+Conservative,llama-2-7b-chat,164,0,164,0.0,0,
+Conservative,mistral-7B-instruct,158,0,158,0.0,0,
+Conservative,ALL,971,0,971,0.0,0,

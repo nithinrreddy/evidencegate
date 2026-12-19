@@ -1,0 +1,40 @@
+{
+  "target_risk": 0.1,
+  "confidence": 0.95,
+  "candidate_thresholds": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    1.0
+  ],
+  "adjusted_alpha": 0.00138888888888889,
+  "policies": {
+    "Global": {
+      "gpt-3.5-turbo-0613": 0.3647959878190178,
+      "gpt-4-0613": 0.3647959878190178,
+      "llama-2-13b-chat": 0.3647959878190178,
+      "llama-2-70b-chat": 0.3647959878190178,
+      "llama-2-7b-chat": 0.3647959878190178,
+      "mistral-7B-instruct": 0.3647959878190178
+    },
+    "Generator Specific": {
+      "gpt-3.5-turbo-0613": 0.8266812299023716,
+      "gpt-4-0613": 0.6014796601939348,
+      "llama-2-13b-chat": -1.0,
+      "llama-2-70b-chat": -1.0,
+      "llama-2-7b-chat": -1.0,
+      "mistral-7B-instruct": -1.0
+    },
+    "Conservative": {
+      "gpt-3.5-turbo-0613": -1.0,
+      "gpt-4-0613": -1.0,
+      "llama-2-13b-chat": -1.0,
+      "llama-2-70b-chat": -1.0,
+      "llama-2-7b-chat": -1.0,
+      "mistral-7B-instruct": -1.0
+    }
+  },
+  "unknown_generator_threshold": -1.0
+}
