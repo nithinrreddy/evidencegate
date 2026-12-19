@@ -1,0 +1,858 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvidenceGate | AI Reliability Lab</title>
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --text: #19243a;
+  --muted: #667389;
+  --border: #dfe5ee;
+  --green: #167b61;
+  --red: #bd4141;
+  --blue: #355fd4;
+  --nav: #142237;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+header {
+  background: var(--nav);
+  color: white;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+header a {
+  color: #c5d3ea;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+
+header a:hover { color: white; }
+
+main {
+  max-width: 1250px;
+  padding: 36px 24px;
+  margin: auto;
+}
+
+h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -1.2px;
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+
+h2 { font-size: 21px; margin-top: 0; }
+h3 { font-size: 16px; }
+p { color: var(--muted); }
+
+.subtitle {
+  max-width: 720px;
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.notice {
+  background: #eaf0fc;
+  padding: 14px 18px;
+  border-radius: 8px;
+  color: #385787;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  margin: 16px 0 7px;
+}
+
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #fbfcfe;
+  border-radius: 6px;
+  padding: 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: 2px solid #9eb8ff;
+  border-color: var(--blue);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px 14px;
+}
+
+button:hover { background: #eef2fa; }
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.primary {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+  width: 100%;
+  margin-top: 20px;
+}
+
+.primary:hover { background: #284fbc; }
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.button-row button { font-size: 12px; }
+
+.decision {
+  background: #f2f5fa;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 24px;
+}
+
+.accept {
+  background: #e3f4ec;
+  color: var(--green);
+}
+
+.abstain {
+  background: #fcebea;
+  color: var(--red);
+}
+
+.big-number {
+  font-size: 42px;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  margin: 12px 0;
+}
+
+.track {
+  height: 12px;
+  width: 100%;
+  background: #e7ebf3;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.fill {
+  height: 100%;
+  background: var(--blue);
+  transition: width .3s ease;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.kpi {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.caption {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: #f4f6fa;
+  color: var(--muted);
+}
+
+.table-wrap { overflow-x: auto; }
+
+.chart-row {
+  margin: 18px 0;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+section {
+  scroll-margin-top: 25px;
+  margin-bottom: 35px;
+}
+
+footer {
+  padding: 30px 5%;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#error {
+  color: var(--red);
+  font-size: 13px;
+}
+
+@media (max-width: 850px) {
+  .grid { grid-template-columns: 1fr; }
+  .metrics-grid { grid-template-columns: 1fr 1fr; }
+  header a { margin-left: 0; margin-right: 14px; }
+}
+
+@media (max-width: 450px) {
+  .metrics-grid { grid-template-columns: 1fr; }
+  main { padding: 24px 14px; }
+  .card { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">EvidenceGate</div>
+  <nav>
+    <a href="#verifier">Verifier</a>
+    <a href="#research">Research</a>
+    <a href="#stress">Stress tests</a>
+    <a href="/docs">API</a>
+  </nav>
+</header>
+
+<main>
+
+<h1>Can this AI answer be trusted?</h1>
+
+<p class="subtitle">
+  Examine how supporting evidence affects an AI-generated
+  answer's estimated hallucination risk.
+</p>
+
+<div class="notice">
+  Research prototype evaluated on RAGTruth.
+  The verifier scores supplied answers; it does not
+  independently generate answers or guarantee correctness.
+</div>
+
+<section id="verifier">
+
+<div class="grid">
+
+<div class="card">
+
+<h2>Live verification</h2>
+
+<div class="button-row">
+  <button onclick="loadExample('supported')">
+    Supported example
+  </button>
+  <button onclick="loadExample('unsupported')">
+    Unsupported example
+  </button>
+</div>
+
+<label for="question">Question</label>
+<textarea id="question" rows="2"></textarea>
+
+<label for="evidence">Supporting evidence</label>
+<textarea id="evidence" rows="7"></textarea>
+
+<label for="answer">AI-generated answer</label>
+<textarea id="answer" rows="4"></textarea>
+
+<label>Modify the evidence</label>
+
+<div class="button-row">
+  <button onclick="modifyEvidence('half')">
+    Remove half
+  </button>
+  <button onclick="modifyEvidence('empty')">
+    Remove all
+  </button>
+  <button onclick="modifyEvidence('restore')">
+    Restore example
+  </button>
+</div>
+
+<button id="verifyButton"
+        class="primary"
+        onclick="verify()">
+  Verify answer
+</button>
+
+<p id="error" role="alert"></p>
+
+</div>
+
+<div class="card">
+
+<h2>Verification result</h2>
+
+<div id="decisionBox" class="decision">
+  <strong id="decision">Ready to verify</strong>
+  <div id="reason" class="caption">
+    Submit an answer and its supporting evidence.
+  </div>
+</div>
+
+<div class="caption">
+  Estimated hallucination risk
+</div>
+
+<div class="big-number" id="risk">—</div>
+
+<div class="track">
+  <div id="riskBar" class="fill" style="width:0%">
+  </div>
+</div>
+
+<div class="caption" id="threshold">
+  Decision threshold: —
+</div>
+
+<h3>Evidence signals</h3>
+
+<div id="signals"></div>
+
+<p class="caption" id="latency"></p>
+
+<p class="caption">
+  These lexical signals are diagnostic indicators,
+  not verified factual claims or causal explanations.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="research">
+
+<h2>Official held-out evaluation</h2>
+
+<p id="datasetInfo">Loading experimental results...</p>
+
+<div class="metrics-grid" id="kpis"></div>
+
+<div class="grid">
+
+<div class="card">
+  <h2>Detector comparison</h2>
+  <div id="detectorChart"></div>
+</div>
+
+<div class="card">
+  <h2>Transformer comparison</h2>
+  <p class="caption">
+    Development validation results
+  </p>
+  <div id="nliChart"></div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Selective answering policies</h2>
+
+<p class="caption">
+  Official test results using thresholds selected
+  before test evaluation.
+</p>
+
+<div class="table-wrap">
+
+<table>
+  <thead>
+    <tr>
+      <th>Policy</th>
+      <th>Accepted</th>
+      <th>Coverage</th>
+      <th>Observed risk</th>
+      <th>95% risk interval</th>
+    </tr>
+  </thead>
+  <tbody id="policyTable"></tbody>
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="stress">
+
+<div class="card">
+
+<h2>Evidence robustness</h2>
+
+<p class="caption">
+  Controlled modifications to validation evidence.
+  These are risk-score sensitivity measurements,
+  not newly annotated hallucination outcomes.
+</p>
+
+<div id="stressChart"></div>
+
+</div>
+
+<div class="card">
+
+<h2>Findings and limitations</h2>
+
+<ul>
+  <li>
+    The fixed MiniLM hybrid did not improve upon
+    classical ML on the full validation set.
+  </li>
+  <li>
+    Calibration improved validation probability
+    estimates but did not guarantee the desired risk.
+  </li>
+  <li>
+    The generator-specific policy matched a simple
+    generator-identity-only decision policy.
+  </li>
+  <li>
+    Our conservative statistical policy abstained
+    on every response.
+  </li>
+  <li>
+    The system is not validated across arbitrary
+    modern LLMs, document types or domains.
+  </li>
+</ul>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+  EvidenceGate · Applied NLP and statistical
+  decision-making · Local research prototype
+</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const percent = x =>
+  x === null || x === undefined
+    ? "Undefined"
+    : (100 * x).toFixed(2) + "%";
+
+let originalEvidence = "";
+
+function loadExample(type) {
+
+  $("question").value =
+    "What is the refund policy?";
+
+  originalEvidence =
+    "Customers may request a refund within 30 days "
+    + "of purchase. The original receipt is required. "
+    + "Refunds are returned to the original payment "
+    + "method. Shipping fees are non-refundable.";
+
+  $("evidence").value = originalEvidence;
+
+  $("answer").value =
+    type === "supported"
+      ? "Customers can request a refund within 30 days. "
+        + "The original receipt is required."
+      : "Customers can request refunds within 90 days "
+        + "without a receipt. Shipping fees are refunded.";
+}
+
+function modifyEvidence(type) {
+
+  if (type === "half") {
+
+    const words = $("evidence").value.split(/\s+/);
+
+    $("evidence").value = words
+      .slice(0, Math.floor(words.length / 2))
+      .join(" ");
+
+  } else if (type === "empty") {
+
+    $("evidence").value = "";
+
+  } else {
+
+    $("evidence").value = originalEvidence;
+  }
+
+  verify();
+}
+
+function metricRow(label, value) {
+
+  const row = document.createElement("div");
+  row.className = "metric-row";
+
+  const name = document.createElement("span");
+  name.textContent = label;
+
+  const result = document.createElement("strong");
+  result.textContent = value;
+
+  row.append(name, result);
+
+  return row;
+}
+
+async function verify() {
+
+  $("error").textContent = "";
+  $("verifyButton").disabled = true;
+
+  try {
+
+    const response = await fetch("/api/verify", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        question: $("question").value,
+        evidence: $("evidence").value,
+        answer: $("answer").value
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        "Please provide a valid question and answer."
+      );
+    }
+
+    const result = await response.json();
+
+    $("decisionBox").className =
+      "decision " +
+      (result.decision === "ACCEPT"
+        ? "accept"
+        : "abstain");
+
+    $("decision").textContent =
+      result.decision === "ACCEPT"
+        ? "RELEASE RECOMMENDED"
+        : "ABSTAIN / REVIEW";
+
+    $("reason").textContent = result.reason;
+
+    $("risk").textContent =
+      percent(result.risk_score);
+
+    $("riskBar").style.width =
+      percent(result.risk_score);
+
+    $("riskBar").style.background =
+      result.decision === "ACCEPT"
+        ? "#167b61"
+        : "#bd4141";
+
+    $("threshold").textContent =
+      "Global decision threshold: "
+      + percent(result.threshold);
+
+    $("signals").replaceChildren();
+
+    const features = [
+      [
+        "Answer vocabulary in evidence",
+        percent(result.features.word_overlap)
+      ],
+      [
+        "Vocabulary absent from evidence",
+        percent(
+          result.features.unsupported_word_fraction
+        )
+      ],
+      [
+        "Numbers absent from evidence",
+        result.features.numbers_absent_from_evidence
+      ],
+      [
+        "Bigram overlap",
+        percent(result.features.bigram_overlap)
+      ],
+      [
+        "Weakest sentence overlap",
+        percent(result.features.minimum_sentence_overlap)
+      ]
+    ];
+
+    features.forEach(([name, value]) => {
+
+      $("signals").append(
+        metricRow(name, value)
+      );
+
+    });
+
+    $("latency").textContent =
+      "Inference latency: "
+      + result.latency_ms + " ms";
+
+  } catch (error) {
+
+    $("error").textContent = error.message;
+
+  } finally {
+
+    $("verifyButton").disabled = false;
+  }
+}
+
+function addKpi(container, label, value) {
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const name = document.createElement("div");
+  name.className = "caption";
+  name.textContent = label;
+
+  const number = document.createElement("div");
+  number.className = "kpi";
+  number.textContent = value;
+
+  card.append(name, number);
+
+  container.append(card);
+}
+
+function addBar(container, label, value, color) {
+
+  const row = document.createElement("div");
+  row.className = "chart-row";
+
+  const heading = document.createElement("div");
+  heading.className = "chart-label";
+
+  const name = document.createElement("span");
+  name.textContent = label;
+
+  const score = document.createElement("strong");
+  score.textContent = value.toFixed(4);
+
+  heading.append(name, score);
+
+  const track = document.createElement("div");
+  track.className = "track";
+
+  const fill = document.createElement("div");
+  fill.className = "fill";
+  fill.style.width = percent(value);
+  fill.style.background = color;
+
+  track.append(fill);
+
+  row.append(heading, track);
+
+  container.append(row);
+}
+
+async function loadResults() {
+
+  try {
+
+    const response = await fetch("/api/results");
+
+    if (!response.ok) {
+      throw new Error("Results unavailable.");
+    }
+
+    const data = await response.json();
+
+    $("datasetInfo").textContent =
+      data.manifest.test_responses
+      + " held-out responses across "
+      + data.manifest.test_sources
+      + " independent source groups.";
+
+    const metrics = data.test_metrics.find(
+      x => x.model === "EvidenceGate Classical"
+    );
+
+    addKpi($("kpis"), "ROC AUC",
+           metrics.roc_auc.toFixed(4));
+
+    addKpi($("kpis"), "Average precision",
+           metrics.average_precision.toFixed(4));
+
+    addKpi($("kpis"), "Macro F1",
+           metrics.macro_f1.toFixed(4));
+
+    addKpi($("kpis"), "Accuracy",
+           percent(metrics.accuracy));
+
+    data.test_metrics.forEach(row => {
+
+      addBar(
+        $("detectorChart"),
+        row.model + " · ROC AUC",
+        row.roc_auc,
+        "#355fd4"
+      );
+
+    });
+
+    data.nli_comparison.forEach(row => {
+
+      addBar(
+        $("nliChart"),
+        row.model + " · ROC AUC",
+        row.roc_auc,
+        "#355fd4"
+      );
+
+    });
+
+    data.test_policies
+      .filter(row => row.generator === "ALL")
+      .forEach(row => {
+
+        const interval = data.test_intervals.find(
+          x => x.policy === row.policy
+        );
+
+        const intervalText =
+          interval && interval.risk_ci_lower !== null
+            ? percent(interval.risk_ci_lower)
+              + " – "
+              + percent(interval.risk_ci_upper)
+            : "Undefined";
+
+        const tr = document.createElement("tr");
+
+        [
+          row.policy,
+          row.accepted,
+          percent(row.coverage),
+          percent(row.accepted_risk),
+          intervalText
+        ].forEach(value => {
+
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.append(td);
+
+        });
+
+        $("policyTable").append(tr);
+
+      });
+
+    data.stress_tests.forEach(row => {
+
+      addBar(
+        $("stressChart"),
+        row.scenario,
+        row.mean_risk_score,
+        row.mean_risk_score > 0.8
+          ? "#bd4141"
+          : "#167b61"
+      );
+
+    });
+
+  } catch (error) {
+
+    $("datasetInfo").textContent = error.message;
+  }
+}
+
+loadExample("supported");
+
+loadResults();
+
+</script>
+
+</body>
+</html>
