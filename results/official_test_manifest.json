@@ -1,0 +1,11 @@
+{
+  "dataset": "RAGTruth",
+  "task": "QA",
+  "split": "official test",
+  "quality_filter": "good",
+  "test_responses": 875,
+  "test_sources": 150,
+  "model_sha256": "ed10fd1c5c5581c00b0357a47d672ea8173dafeda18126ff7a3eff9115d07793",
+  "policy_sha256": "66840b52de730d8765243b7b47f4222282e05ecb7e2e3535e88055b58a4fa195",
+  "seed": 42
+}
