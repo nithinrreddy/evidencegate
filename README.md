@@ -3,6 +3,8 @@
 
 [![CI](https://github.com/nithinrreddy/evidencegate/actions/workflows/ci.yml/badge.svg)](https://github.com/nithinrreddy/evidencegate/actions/workflows/ci.yml)
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-EvidenceGate-green)](https://evidencegate-p3pz.onrender.com)
+
 Hallucination detection and selective answering for RAG systems.
 
 I started this project with a simple question: can we identify
