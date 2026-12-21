@@ -102,6 +102,34 @@ Platt scaling before being passed to the decision policy.
 FastAPI serves the saved model through a small interactive
 web application.
 
+## Risk–coverage curve
+
+![Official QA test risk–coverage curve](results/official_risk_coverage.png)
+
+The curve is computed from saved, frozen official test predictions. It shows
+the observed hallucination rate as the model accepts more answers, starting
+with the lowest estimated risk. The marked operating point was selected
+before test evaluation. The curve is descriptive, not a threshold-tuning
+exercise or a guarantee on new data. Recreate the figure with
+`python plot_risk_coverage.py` using the saved predictions.
+
+## Live application review rules
+
+During a manual demo check, an answer changed the refund period from 30 to
+90 days and reversed other policy details. Although unsupported, it received
+an estimated risk of 11.43%, below the frozen 36.48% threshold. This is a
+failure of the original detector, not an improvement in the benchmark.
+
+The application now requests review when a numeric expression in the answer
+is absent from the supplied evidence. It retains the original risk score
+and exposes the model-only decision alongside the final recommendation.
+The rule can flag valid calculations or differently formatted numbers,
+and cannot detect every contradiction (especially negation without numbers).
+
+This is an application-level heuristic, not a retrained model. The official
+test metrics and threshold have not changed; the added rule's precision,
+recall and coverage are not yet evaluated on an independent benchmark.
+
 ## Abstention policies
 
 Official held-out test results:
@@ -287,3 +315,11 @@ docker run --rm -p 8000:8000 evidencegate
   RAG generation system or a production safety guarantee.
 
 
+
+
+## Reference
+
+Niu, C., Wu, Y., Zhu, J., Xu, S., Shum, K., Zhong, R., Song, J., & Zhang, T.
+(2024). [RAGTruth: A Hallucination Corpus for Developing Trustworthy
+Retrieval-Augmented Language Models](https://aclanthology.org/2024.acl-long.585/).
+ACL 2024, pp. 10862–10878. DOI: 10.18653/v1/2024.acl-long.585.

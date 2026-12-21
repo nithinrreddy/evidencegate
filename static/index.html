@@ -295,6 +295,7 @@ footer {
     <a href="#research">Research</a>
     <a href="#stress">Stress tests</a>
     <a href="/docs">API</a>
+    <a href="https://github.com/nithinrreddy/evidencegate">GitHub</a>
   </nav>
 </header>
 
@@ -375,7 +376,7 @@ footer {
 </div>
 
 <div class="caption">
-  Estimated hallucination risk
+  Estimated model risk
 </div>
 
 <div class="big-number" id="risk">—</div>
@@ -393,11 +394,12 @@ footer {
 
 <div id="signals"></div>
 
+<p class="caption" id="modelDecision"></p>
 <p class="caption" id="latency"></p>
 
 <p class="caption">
   These lexical signals are diagnostic indicators,
-  not verified factual claims or causal explanations.
+  not verified factual claims or causal explanations. A missing numeric expression triggers review even when the model score is low.
 </p>
 
 </div>
@@ -437,7 +439,7 @@ footer {
 
 <p class="caption">
   Official test results using thresholds selected
-  before test evaluation.
+  before test evaluation. The additional numeric review rule in the live application has not been evaluated on this benchmark.
 </p>
 
 <div class="table-wrap">
@@ -525,6 +527,22 @@ const percent = x =>
     : (100 * x).toFixed(2) + "%";
 
 let originalEvidence = "";
+let requestVersion = 0;
+
+function clearResult() {
+  requestVersion++;
+  $("verifyButton").disabled = false;
+  $("decisionBox").className = "decision";
+  $("decision").textContent = "Ready to verify";
+  $("reason").textContent = "Submit the current answer and evidence.";
+  $("risk").textContent = "—";
+  $("riskBar").style.width = "0%";
+  $("threshold").textContent = "Decision threshold: —";
+  $("signals").replaceChildren();
+  $("modelDecision").textContent = "";
+  $("latency").textContent = "";
+  $("error").textContent = "";
+}
 
 function loadExample(type) {
 
@@ -545,6 +563,7 @@ function loadExample(type) {
         + "The original receipt is required."
       : "Customers can request refunds within 90 days "
         + "without a receipt. Shipping fees are refunded.";
+  clearResult();
 }
 
 function modifyEvidence(type) {
@@ -587,6 +606,8 @@ function metricRow(label, value) {
 
 async function verify() {
 
+  clearResult();
+  const version = requestVersion;
   $("error").textContent = "";
   $("verifyButton").disabled = true;
 
@@ -611,6 +632,7 @@ async function verify() {
     }
 
     const result = await response.json();
+    if (version !== requestVersion) return;
 
     $("decisionBox").className =
       "decision " +
@@ -620,7 +642,7 @@ async function verify() {
 
     $("decision").textContent =
       result.decision === "ACCEPT"
-        ? "RELEASE RECOMMENDED"
+        ? "BELOW MODEL THRESHOLD"
         : "ABSTAIN / REVIEW";
 
     $("reason").textContent = result.reason;
@@ -637,7 +659,7 @@ async function verify() {
         : "#bd4141";
 
     $("threshold").textContent =
-      "Global decision threshold: "
+      "Model threshold: "
       + percent(result.threshold);
 
     $("signals").replaceChildren();
@@ -675,17 +697,21 @@ async function verify() {
 
     });
 
+    $("modelDecision").textContent =
+      "Model-only decision: " + result.model_decision
+      + (result.guardrail ? " | Application review rule: " + result.guardrail : "");
+
     $("latency").textContent =
       "Inference latency: "
       + result.latency_ms + " ms";
 
   } catch (error) {
 
-    $("error").textContent = error.message;
+    if (version === requestVersion) $("error").textContent = error.message;
 
   } finally {
 
-    $("verifyButton").disabled = false;
+    if (version === requestVersion) $("verifyButton").disabled = false;
   }
 }
 
@@ -754,7 +780,7 @@ async function loadResults() {
       data.manifest.test_responses
       + " held-out responses across "
       + data.manifest.test_sources
-      + " independent source groups.";
+      + " distinct source groups.";
 
     const metrics = data.test_metrics.find(
       x => x.model === "EvidenceGate Classical"
@@ -847,6 +873,10 @@ async function loadResults() {
     $("datasetInfo").textContent = error.message;
   }
 }
+
+["question", "evidence", "answer"].forEach(id =>
+  $(id).addEventListener("input", clearResult)
+);
 
 loadExample("supported");
 
