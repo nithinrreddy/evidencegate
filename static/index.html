@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EvidenceGate | AI Reliability Lab</title>
+<title>EvidenceGate</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -78,14 +77,6 @@ p { color: var(--muted); }
   margin-bottom: 28px;
 }
 
-.notice {
-  background: #eaf0fc;
-  padding: 14px 18px;
-  border-radius: 8px;
-  color: #385787;
-  font-size: 13px;
-  margin-bottom: 24px;
-}
 
 .grid {
   display: grid;
@@ -260,12 +251,6 @@ section {
   margin-bottom: 35px;
 }
 
-footer {
-  padding: 30px 5%;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 13px;
-}
 
 #error {
   color: var(--red);
@@ -304,15 +289,8 @@ footer {
 <h1>Can this AI answer be trusted?</h1>
 
 <p class="subtitle">
-  Examine how supporting evidence affects an AI-generated
-  answer's estimated hallucination risk.
+  Check whether an AI-generated answer is supported by the evidence.
 </p>
-
-<div class="notice">
-  Research prototype evaluated on RAGTruth.
-  The verifier scores supplied answers; it does not
-  independently generate answers or guarantee correctness.
-</div>
 
 <section id="verifier">
 
@@ -398,8 +376,7 @@ footer {
 <p class="caption" id="latency"></p>
 
 <p class="caption">
-  These lexical signals are diagnostic indicators,
-  not verified factual claims or causal explanations. A missing numeric expression triggers review even when the model score is low.
+  These signals highlight possible issues, but do not prove an answer is correct. Missing numbers trigger a review even when the risk score is low.
 </p>
 
 </div>
@@ -438,8 +415,7 @@ footer {
 <h2>Selective answering policies</h2>
 
 <p class="caption">
-  Official test results using thresholds selected
-  before test evaluation. The additional numeric review rule in the live application has not been evaluated on this benchmark.
+  Thresholds were set before testing on RAGTruth. The live demo’s additional numeric review rule was not tested on this benchmark.
 </p>
 
 <div class="table-wrap">
@@ -511,11 +487,6 @@ footer {
 </section>
 
 </main>
-
-<footer>
-  EvidenceGate · Applied NLP and statistical
-  decision-making · Local research prototype
-</footer>
 
 <script>
 
