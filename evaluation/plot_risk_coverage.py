@@ -5,7 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 PREDICTIONS = ROOT / "results/official_test_predictions.csv"
 PLOT = ROOT / "results/official_risk_coverage.png"
 

@@ -7,12 +7,12 @@ import pandas as pd
 
 from scipy.stats import beta
 
-from baseline import (
+from classical.baseline import (
     load_dataset,
     RESULTS_DIR,
 )
 
-from calibration import (
+from classical.calibration import (
     transform_features,
     MODEL_DIR,
     select_threshold,

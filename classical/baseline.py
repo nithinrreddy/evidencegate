@@ -26,7 +26,7 @@ from sklearn.metrics import (
 # ===================== CONFIGURATION =====================
 
 SEED = 42
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "external" / "RAGTruth"
 RESULTS_DIR = ROOT / "results"
 

@@ -16,7 +16,7 @@ from sklearn.metrics import (
     classification_report,
 )
 
-from baseline import (
+from classical.baseline import (
     DATA_DIR,
     RESULTS_DIR,
     SEED,
@@ -24,13 +24,13 @@ from baseline import (
     load_dataset,
 )
 
-from calibration import (
+from classical.calibration import (
     MODEL_DIR,
     expected_calibration_error,
     risk_at_half_coverage,
 )
 
-from risk_control import (
+from classical.risk_control import (
     predict_risk,
     evaluate_policy,
 )

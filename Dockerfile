@@ -9,8 +9,11 @@ COPY requirements-app.txt .
 
 RUN pip install --no-cache-dir -r requirements-app.txt
 
-COPY *.py ./
+COPY app.py .
+COPY classical/ ./classical/
+COPY rag/ ./rag/
 COPY static/ ./static/
+
 COPY models/evidencegate.joblib ./models/evidencegate.joblib
 COPY results/ ./results/
 

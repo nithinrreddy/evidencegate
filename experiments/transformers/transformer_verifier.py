@@ -18,7 +18,7 @@ from sklearn.metrics import (
     average_precision_score,
 )
 
-from baseline import (
+from classical.baseline import (
     load_dataset,
     tokenize,
     RESULTS_DIR,

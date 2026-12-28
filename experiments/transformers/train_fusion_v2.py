@@ -11,13 +11,13 @@ from torch.utils.data import DataLoader
 from transformers import AutoModel, AutoTokenizer
 from sklearn.preprocessing import StandardScaler
 
-from v2_dataset import (
+from experiments.transformers.v2_dataset import (
     MODEL_NAME,
     EvidenceDataset,
     collate_batch
 )
 
-from train_distilbert_v2 import (
+from experiments.transformers.train_distilbert_v2 import (
     train_one_epoch,
     evaluate
 )

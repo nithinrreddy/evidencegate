@@ -17,15 +17,13 @@ from sklearn.metrics import (
     recall_score
 )
 
-from v2_dataset import (
+from experiments.transformers.v2_dataset import (
     MODEL_NAME,
     load_data,
     EvidenceDataset,
     collate_batch
 )
 
-
-MODEL_NAME = "microsoft/deberta-v3-base"
 
 # 1. Train for one epoch
 def train_one_epoch(model, loader, optimizer, device):
@@ -48,16 +46,7 @@ def train_one_epoch(model, loader, optimizer, device):
 
         loss = outputs.loss
 
-        if not torch.isfinite(loss):
-            raise RuntimeError("Non-finite training loss.")
-
         loss.backward()
-
-        torch.nn.utils.clip_grad_norm_(
-            model.parameters(),
-            max_norm=1.0,
-            error_if_nonfinite=True
-        )
 
         optimizer.step()
 
@@ -101,9 +90,6 @@ def evaluate(model, loader, device):
                 outputs.logits,
                 dim=1
             )
-
-            if not torch.isfinite(probabilities).all():
-                raise RuntimeError("Non-finite prediction scores.")
 
             scores = probabilities[:, 1]
 
@@ -199,12 +185,10 @@ def main():
 
     model = AutoModelForSequenceClassification.from_pretrained(
         MODEL_NAME,
-        num_labels=2,
-        dtype=torch.float32
+        num_labels=2
     )
 
-    model = model.float().to(device)
-    print("Model dtype:", next(model.parameters()).dtype)
+    model = model.to(device)
 
     # Create datasets
     train_dataset = EvidenceDataset(train)
@@ -262,31 +246,22 @@ def main():
             **metrics
         })
 
-        if not args.smoke:
-            history_dir = Path("results/v2_deberta")
-            history_dir.mkdir(parents=True, exist_ok=True)
-
-            pd.DataFrame(history).to_csv(
-                history_dir / "training_history.csv",
-                index=False
-            )
-
         # Save model with best validation macro F1
         if not args.smoke and metrics["macro_f1"] > best_f1:
 
             best_f1 = metrics["macro_f1"]
 
-            model.save_pretrained("models/v2_deberta")
-            tokenizer.save_pretrained("models/v2_deberta")
+            model.save_pretrained("models/v2_distilbert")
+            tokenizer.save_pretrained("models/v2_distilbert")
 
-            output_dir = Path("results/v2_deberta")
+            output_dir = Path("results/v2_distilbert")
             output_dir.mkdir(parents=True, exist_ok=True)
 
             predictions = validation[
                 ["id", "source_id", "target"]
             ].copy()
 
-            predictions["deberta_score"] = scores
+            predictions["distilbert_score"] = scores
 
             predictions.to_csv(
                 output_dir / "validation_predictions.csv",
@@ -298,7 +273,7 @@ def main():
     if not args.smoke:
 
         pd.DataFrame(history).to_csv(
-            "results/v2_deberta/training_history.csv",
+            "results/v2_distilbert/training_history.csv",
             index=False
         )
 

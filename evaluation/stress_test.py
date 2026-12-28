@@ -10,17 +10,17 @@ from sklearn.metrics import (
     average_precision_score,
 )
 
-from baseline import (
+from classical.baseline import (
     load_dataset,
     RESULTS_DIR,
     SEED,
 )
 
-from calibration import (
+from classical.calibration import (
     MODEL_DIR,
 )
 
-from risk_control import (
+from classical.risk_control import (
     predict_risk,
 )
 
