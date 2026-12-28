@@ -4,6 +4,9 @@ import json
 import time
 from pathlib import Path
 
+from fastapi import HTTPException
+from retrieval_v2 import split_text, retrieve_evidence
+from generator_v2 import generate_answer
 import joblib
 import pandas as pd
 from fastapi import FastAPI
@@ -59,7 +62,10 @@ class VerificationRequest(BaseModel):
 @app.get("/")
 def home():
     return FileResponse(HTML_PATH)
-
+    
+@app.get("/rag")
+def rag_page():
+    return FileResponse(ROOT / "static" / "rag.html")
 
 @app.get("/api/health")
 def health():
@@ -145,7 +151,93 @@ def verify(request: VerificationRequest):
         ),
     }
 
+class AskRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=3000)
+    document: str = Field(min_length=1, max_length=100000)
+    top_k: int = Field(default=3, ge=1, le=5)
+    
+@app.post("/api/ask")
+def ask(request: AskRequest):
 
+    # 1. Retrieve evidence
+    chunks = split_text(request.document)
+
+    try:
+        passages = retrieve_evidence(
+            request.question,
+            chunks,
+            request.top_k
+        )
+
+    except ValueError as exc:
+        if "empty vocabulary" not in str(exc).lower():
+            raise
+        passages = []
+
+    if not passages:
+        return {
+            "decision": "ABSTAIN",
+            "answer": None,
+            "reason": "No matching evidence retrieved.",
+            "passages": [],
+            "risk_score": None
+        }
+
+    evidence = "\n\n".join(
+        passage["text"] for passage in passages
+    )
+
+    if len(evidence) > 30000:
+        raise HTTPException(
+            status_code=422,
+            detail="Retrieved evidence is too long."
+        )
+
+    # 2. Generate answer using Qwen
+    try:
+        answer = generate_answer(
+            request.question,
+            evidence
+        )
+
+    except (OSError, ValueError, KeyError, RuntimeError):
+        raise HTTPException(
+            status_code=503,
+            detail="Qwen generation unavailable. Check Ollama."
+        )
+
+    if answer.strip().upper().rstrip(".") == "INSUFFICIENT_EVIDENCE":
+        return {
+            "decision": "ABSTAIN",
+            "answer": None,
+            "reason": "The LLM reported insufficient evidence.",
+            "passages": passages,
+            "risk_score": None
+        }
+
+    # 3. Verify the generated answer
+    verification = verify(
+        VerificationRequest(
+            question=request.question,
+            evidence=evidence,
+            answer=answer
+        )
+    )
+
+    # 4. Return the final decision
+    return {
+        "decision": verification["decision"],
+        "answer": (
+            answer
+            if verification["decision"] == "ACCEPT"
+            else None
+        ),
+        "reason": verification["reason"],
+        "risk_score": verification["risk_score"],
+        "threshold": verification["threshold"],
+        "passages": passages,
+        "verification": verification
+    }
 def read_results(filename):
     df = pd.read_csv(RESULTS / filename)
     return json.loads(df.to_json(orient="records"))

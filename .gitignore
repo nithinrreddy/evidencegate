@@ -3,3 +3,11 @@ external/
 __pycache__/
 .pytest_cache/
 *.pyc
+# Fine-tuned transformer checkpoints
+/models/v2_distilbert/
+/models/v2_deberta/
+/models/v2_fusion/
+/models/v2_threeway/
+
+# Local archives
+*.zip
