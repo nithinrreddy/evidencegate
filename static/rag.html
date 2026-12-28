@@ -1,400 +1,505 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>EvidenceGate | Document QA</title>
+    <title>EvidenceGate | Document Q&A</title>
 
     <style>
-    * {
-        box-sizing: border-box;
-    }
 
-    body {
-        font-family: Arial, sans-serif;
-        background: #fafafa;
-        color: #242424;
-        margin: 0;
-        font-size: 14px;
-        line-height: 1.6;
-    }
-
-    header {
-        background: white;
-        border-bottom: 1px solid #dddddd;
-        padding: 20px 6%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-    }
-
-    header h2 {
-        margin: 0;
-        font-size: 23px;
-    }
-
-    header a {
-        color: #315780;
-        text-decoration: none;
-    }
-
-    main {
-        max-width: 1150px;
-        margin: 30px auto;
-        padding: 0 20px;
-    }
-
-    h1 { font-size: 26px; }
-    h2 { font-size: 19px; }
-    h3 { font-size: 15px; }
-
-    .layout {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-    }
-
-    .panel {
-        background: white;
-        border: 1px solid #dddddd;
-        border-radius: 8px;
-        padding: 24px;
-    }
-
-    label {
-        display: block;
-        font-weight: 600;
-        margin: 18px 0 7px;
-    }
-
-    textarea,
-    input[type="text"],
-    select {
-        width: 100%;
-        padding: 11px;
-        border: 1px solid #cccccc;
-        border-radius: 5px;
-        font: inherit;
-        background: white;
-    }
-
-    textarea {
-        resize: vertical;
-        line-height: 1.7;
-    }
-
-    textarea:focus,
-    input:focus,
-    select:focus {
-        outline: 2px solid #94b5dc;
-        outline-offset: 1px;
-    }
-
-    button {
-        background: #253e65;
-        color: white;
-        padding: 12px;
-        border: none;
-        border-radius: 5px;
-        width: 100%;
-        margin-top: 20px;
-        cursor: pointer;
-        font: inherit;
-    }
-
-    button:hover {
-        background: #1b304f;
-    }
-
-    button:disabled {
-        opacity: 0.6;
-        cursor: wait;
-    }
-
-    .accept {
-        color: #237844;
-    }
-
-    .abstain {
-        color: #b43c35;
-    }
-
-    .passage {
-        background: #f7f7f7;
-        border: 1px solid #dddddd;
-        padding: 12px;
-        margin: 10px 0;
-        border-radius: 5px;
-        font-size: 13px;
-    }
-
-    .muted {
-        color: #666666;
-        font-size: 13px;
-    }
-
-    #answer, #reason {
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-    }
-
-    #answer {
-        background: #f6f8fa;
-        padding: 14px;
-        border-radius: 5px;
-    }
-
-    #risk {
-        font-weight: 600;
-    }
-
-    @media (max-width: 760px) {
-        .layout {
-            grid-template-columns: 1fr;
+        * {
+            box-sizing: border-box;
         }
-    }
-</style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+            color: #242424;
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #dddddd;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #315780;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 26px;
+        }
+
+        h2 {
+            font-size: 19px;
+        }
+
+        h3 {
+            font-size: 15px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin: 18px 0 7px;
+        }
+
+        textarea,
+        input[type="text"] {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            font: inherit;
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        textarea:focus,
+        input:focus {
+            outline: 2px solid #94b5dc;
+            outline-offset: 1px;
+        }
+
+        button {
+            background: #253e65;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            margin-top: 20px;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        button:hover {
+            background: #1b304f;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .accept {
+            color: #237844;
+        }
+
+        .abstain {
+            color: #b43c35;
+        }
+
+        .passage {
+            background: #f7f7f7;
+            border: 1px solid #dddddd;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .muted {
+            color: #666666;
+            font-size: 13px;
+        }
+
+        #answer,
+        #reason {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        #answer {
+            background: #f6f8fa;
+            padding: 14px;
+            border-radius: 5px;
+        }
+
+        #risk {
+            font-weight: 600;
+        }
+
+        @media (max-width: 760px) {
+
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-<header>
-    <h2>EvidenceGate</h2>
-    <nav>
-    <a href="/rag">Document Q&A</a>
-    <a href="/">Manual verification</a>
-</nav>
-</header>
+    <header>
 
-<main>
-    <h1>Evidence-aware document Q&A</h1>
+        <h2>EvidenceGate</h2>
 
-    <p class="muted">
-        Ask questions about your document.
-        Answers are checked for hallucination risk
-        before being displayed.
-    </p>
+        <nav>
+            <a href="/rag" aria-current="page">Document Q&A</a>
+            <a href="/">Manual verification</a>
+        </nav>
 
-    <div class="layout">
+    </header>
 
-        <section class="panel">
+    <main>
 
-            <h2>Your document</h2>
+        <h1>Document Q&A</h1>
 
-            <form id="askForm">
+        <p class="muted">
+            Ask questions about a document and check whether
+            the generated answers are supported by evidence.
+        </p>
 
-                <label for="file">Upload a text file (optional)</label>
-                <input type="file" id="file" accept=".txt">
+        <p class="muted">
+            Requires Ollama and Qwen 2.5 running on the local server.
+        </p>
 
-                <label for="document">Knowledge document</label>
+        <div class="layout">
 
-                <textarea id="document" rows="10"
-                    maxlength="100000" required>Customers can request refunds within 30 days of purchase.
+            <section class="panel">
+
+                <h2>Source document</h2>
+
+                <form id="askForm">
+
+                    <label for="file">
+                        Upload a text file (optional)
+                    </label>
+
+                    <input type="file" id="file" accept=".txt">
+
+                    <label for="document">
+                        Document text
+                    </label>
+
+                    <textarea id="document"
+                              rows="10"
+                              maxlength="100000"
+                              required>Customers can request refunds within 30 days of purchase.
 
 Shipping takes five business days.
 
 Customers requesting refunds must provide their original receipt.</textarea>
 
-                <label for="question">Question</label>
+                    <label for="question">Question</label>
 
-                <input type="text" id="question"
-                    maxlength="3000"
-                    value="What is the refund policy?"
-                    required>
+                    <input type="text"
+                           id="question"
+                           maxlength="3000"
+                           value="What is the refund policy?"
+                           required>
 
-                <label for="topK">Number of retrieved passages</label>
+                    <button id="submitButton" type="submit">
+                        Ask and verify
+                    </button>
 
-                <select id="topK">
-                    <option value="1">1</option>
-                    <option value="2" selected>2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                </select>
+                </form>
 
-                <button id="submitButton" type="submit">
-                    Ask and verify
-                </button>
+                <p id="status"
+                   class="muted"
+                   role="status"></p>
 
-            </form>
+            </section>
 
-            <p id="status" class="muted" role="status"></p>
+            <section class="panel">
 
-        </section>
+                <h2>Result</h2>
 
-        <section class="panel">
+                <p class="muted">
+                    Model: Classical ML
+                </p>
 
-            <h2>Verification result</h2>
+                <h2 id="decision">Awaiting question</h2>
 
-            <p class="muted">
-                Verifier: Classical EvidenceGate
-            </p>
+                <p id="risk"></p>
 
-            <h2 id="decision">Awaiting question</h2>
+                <h3>Answer</h3>
 
-            <p id="risk"></p>
+                <p id="answer">
+                    The answer will appear here.
+                </p>
 
-            <h3>Answer</h3>
-            <p id="answer">Your verified answer will appear here.</p>
+                <p id="reason" class="muted"></p>
 
-            <p id="reason" class="muted"></p>
+                <h3>Retrieved evidence</h3>
 
-            <h3>Retrieved evidence</h3>
+                <div id="passages"></div>
 
-            <div id="passages"></div>
+                <p class="muted">
+                    Accepted answers may still contain errors.
+                </p>
 
-            <p class="muted">
-                 Acceptance does not
-                guarantee factual correctness.
-            </p>
-            <p class="muted">
-    A project exploring hallucination detection in LLM-generated
-    answers using document retrieval and machine learning.
-</p>
+            </section>
 
-        </section>
-    </div>
-</main>
+        </div>
 
-<script>
+    </main>
 
-    const $ = id => document.getElementById(id);
+    <script>
 
-    $("file").addEventListener("change", async () => {
+        const $ = id => document.getElementById(id);
 
-        const file = $("file").files[0];
 
-        if (!file) return;
+        // Upload a text document
 
-        if (file.size > 400000) {
-            $("status").textContent = "Text file is too large.";
-            return;
-        }
+        $("file").addEventListener("change", async () => {
 
-        try {
-            const content = await file.text();
+            const file = $("file").files[0];
 
-            if (content.length > 100000) {
-                $("status").textContent = "Document is too long.";
+            if (!file) return;
+
+            if (file.size > 400000) {
+
+                $("status").textContent =
+                    "Text file is too large.";
+
                 return;
             }
 
-            $("document").value = content;
-            $("status").textContent = "Document loaded.";
+            try {
 
-        } catch {
-            $("status").textContent = "Could not read file.";
-        }
-    });
+                const content = await file.text();
 
+                if (content.length > 100000) {
 
-    $("askForm").addEventListener("submit", async event => {
+                    $("status").textContent =
+                        "Document is too long.";
 
-        event.preventDefault();
+                    return;
+                }
 
-        $("submitButton").disabled = true;
-        $("status").textContent = "Retrieving, generating and verifying...";
+                $("document").value = content;
 
-        $("decision").textContent = "Processing";
-        $("decision").className = "";
-        $("answer").textContent = "";
-        $("risk").textContent = "";
-        $("reason").textContent = "";
-        $("passages").replaceChildren();
+                $("status").textContent =
+                    "Document loaded.";
 
-        const start = performance.now();
+            } catch {
 
-        try {
+                $("status").textContent =
+                    "Could not read file.";
 
-            const response = await fetch("/api/ask", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    question: $("question").value.trim(),
-                    document: $("document").value.trim(),
-                    top_k: Number($("topK").value)
-                })
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(
-                    typeof data.detail === "string"
-                        ? data.detail
-                        : "Request failed."
-                );
             }
 
-            $("decision").textContent = data.decision;
+        });
 
-            $("decision").className =
-                data.decision === "ACCEPT"
-                    ? "accept"
-                    : "abstain";
 
-            $("answer").textContent =
-                data.answer ?? "Answer withheld.";
+        // Submit the question
 
-            $("reason").textContent = data.reason;
+        $("askForm").addEventListener("submit", async event => {
 
-            if (data.risk_score != null) {
+            event.preventDefault();
 
-                const risk = (data.risk_score * 100).toFixed(2);
-                const threshold = (data.threshold * 100).toFixed(2);
+            const question = $("question").value.trim();
+            const documentText = $("document").value.trim();
 
-                $("risk").textContent =
-                    `Risk score: ${risk}% | Threshold: ${threshold}%`;
+            if (!question || !documentText) {
 
-            } else {
-                $("risk").textContent = "Risk score unavailable.";
+                $("status").textContent =
+                    "Please enter a document and a question.";
+
+                return;
             }
 
-            for (const passage of data.passages) {
-
-                const card = document.createElement("div");
-                card.className = "passage";
-
-                const heading = document.createElement("strong");
-
-                heading.textContent =
-                    `Passage ${passage.passage_id} | ` +
-                    `Similarity: ${passage.score.toFixed(4)}`;
-
-                const body = document.createElement("p");
-                body.textContent = passage.text;
-
-                card.append(heading, body);
-
-                $("passages").appendChild(card);
-            }
-
-            const seconds =
-                ((performance.now() - start) / 1000).toFixed(2);
+            $("submitButton").disabled = true;
 
             $("status").textContent =
-                `Completed in ${seconds} seconds.`;
+                "Retrieving, generating and verifying...";
 
-        } catch (error) {
+            $("decision").textContent = "Processing";
+            $("decision").className = "";
 
-            $("decision").textContent = "Request failed";
-            $("reason").textContent = error.message;
-            $("status").textContent = "Please try again.";
+            $("answer").textContent = "";
+            $("risk").textContent = "";
+            $("reason").textContent = "";
 
-        } finally {
+            $("passages").replaceChildren();
 
-            $("submitButton").disabled = false;
+            const start = performance.now();
 
-        }
+            try {
 
-    });
+                // Send question and document to FastAPI
 
-</script>
+                const response = await fetch("/api/ask", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        question: question,
+                        document: documentText,
+                        top_k: 3
+                    })
+
+                });
+
+                const data = await response.json();
+
+
+                // Handle API errors
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        typeof data.detail === "string"
+                            ? data.detail
+                            : "Request failed."
+                    );
+
+                }
+
+
+                // Display the verification decision
+
+                $("decision").textContent = data.decision;
+
+                $("decision").className =
+                    data.decision === "ACCEPT"
+                        ? "accept"
+                        : "abstain";
+
+                $("answer").textContent =
+                    data.answer ?? "Answer withheld.";
+
+                $("reason").textContent = data.reason;
+
+
+                // Display estimated risk and threshold
+
+                if (data.risk_score != null) {
+
+                    const risk =
+                        (data.risk_score * 100).toFixed(2);
+
+                    const threshold =
+                        (data.threshold * 100).toFixed(2);
+
+                    $("risk").textContent =
+                        `Risk score: ${risk}% | Threshold: ${threshold}%`;
+
+                } else {
+
+                    $("risk").textContent =
+                        "Risk score unavailable.";
+
+                }
+
+
+                // Display retrieved passages
+
+                for (const passage of data.passages) {
+
+                    const card = document.createElement("div");
+
+                    card.className = "passage";
+
+                    const heading =
+                        document.createElement("strong");
+
+                    heading.textContent =
+                        `Passage ${passage.passage_id} | ` +
+                        `Similarity: ${passage.score.toFixed(4)}`;
+
+                    const body =
+                        document.createElement("p");
+
+                    body.textContent = passage.text;
+
+                    card.append(heading, body);
+
+                    $("passages").appendChild(card);
+
+                }
+
+
+                // Display total response time
+
+                const seconds =
+                    ((performance.now() - start) / 1000)
+                    .toFixed(2);
+
+                $("status").textContent =
+                    `Completed in ${seconds} seconds.`;
+
+            } catch (error) {
+
+                $("decision").textContent = "Request failed";
+
+                $("reason").textContent = error.message;
+
+                $("status").textContent = "Please try again.";
+
+            } finally {
+
+                $("submitButton").disabled = false;
+
+            }
+
+        });
+
+    </script>
 
 </body>
+
 </html>

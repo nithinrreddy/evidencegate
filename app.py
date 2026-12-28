@@ -62,7 +62,7 @@ class VerificationRequest(BaseModel):
 @app.get("/")
 def home():
     return FileResponse(HTML_PATH)
-    
+
 @app.get("/rag")
 def rag_page():
     return FileResponse(ROOT / "static" / "rag.html")
@@ -255,4 +255,10 @@ def results():
         "calibration": read_results("calibration_metrics.csv"),
         "stress_tests": read_results("stress_test_results.csv"),
         "generator_generalization": read_results("generator_generalization.csv"),
+        "distilbert_training": read_results( "v2_distilbert/training_history.csv"),
+        "deberta_training": read_results(
+        "v2_deberta/training_history.csv"),
+        "deberta_hybrid": read_results(
+        "v2_deberta/hybrid_comparison.csv"
+        ),
     }
