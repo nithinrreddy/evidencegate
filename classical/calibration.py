@@ -19,14 +19,14 @@ from sklearn.metrics import (
     log_loss,
 )
 
-from baseline import (
+from classical.baseline import (
     load_dataset,
     build_features,
     RESULTS_DIR,
     SEED,
 )
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 
 MODEL_DIR = ROOT / "models"
 MODEL_DIR.mkdir(exist_ok=True)

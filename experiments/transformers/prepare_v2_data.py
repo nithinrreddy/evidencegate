@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import GroupShuffleSplit
 
-from baseline import load_dataset
+from classical.baseline import load_dataset
 
 SEED = 42
 OUTPUT_DIR = Path("external/v2_data")

@@ -11,13 +11,13 @@ from sklearn.metrics import (
     brier_score_loss,
 )
 
-from baseline import (
+from classical.baseline import (
     load_dataset,
     RESULTS_DIR,
     SEED,
 )
 
-from calibration import (
+from classical.calibration import (
     group_split,
     fit_features,
     transform_features,

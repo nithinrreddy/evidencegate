@@ -129,6 +129,18 @@ until it has been separately calibrated and evaluated.
 - FastAPI, HTML, CSS, JavaScript
 - Pytest, Docker, GitHub Actions
 
+## Repository structure
+
+- `classical/` - Classical ML, calibration and risk estimation
+- `experiments/` - Transformer and hybrid model experiments
+- `evaluation/` - Model evaluation and robustness tests
+- `rag/` - Document retrieval and answer generation
+- `models/` - Inference model checkpoint
+- `results/` - Experiment results and evaluation metrics
+- `static/` - Web interface
+- `tests/` - Automated tests
+- `app.py` - FastAPI application
+
 ## Run locally
 
 ```bash
@@ -172,11 +184,11 @@ Install the research dependencies in a compatible Python
 environment with PyTorch and Transformers.
 
 ```bash
-python prepare_v2_data.py
-python train_distilbert_v2.py
-python train_deberta_v2.py --epochs 3 --batch-size 4
-python hybrid_v2.py
-python hybrid_deberta_v2.py
+python -m experiments.transformers.prepare_v2_data
+python -m experiments.transformers.train_distilbert_v2
+python -m experiments.transformers.train_deberta_v2 --epochs 3 --batch-size 4
+python -m experiments.hybrid.hybrid_v2
+python -m experiments.hybrid.hybrid_deberta_v2
 ```
 
 The transformer training scripts require a GPU for full

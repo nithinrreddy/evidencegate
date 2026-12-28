@@ -5,16 +5,16 @@ import time
 from pathlib import Path
 
 from fastapi import HTTPException
-from retrieval_v2 import split_text, retrieve_evidence
-from generator_v2 import generate_answer
+from rag.retrieval_v2 import split_text, retrieve_evidence
+from rag.generator_v2 import generate_answer
 import joblib
 import pandas as pd
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from baseline import calculate_features
-from risk_control import predict_risk
+from classical.baseline import calculate_features
+from classical.risk_control import predict_risk
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"

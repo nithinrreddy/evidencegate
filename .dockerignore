@@ -1,6 +1,8 @@
 .venv/
 .git/
 external/
-__pycache__/
+**/__pycache__/
 .pytest_cache/
 *.pyc
+*.zip
+models/v2_*/

@@ -5,7 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import app, threshold
-from baseline import calculate_features
+from classical.baseline import calculate_features
 
 client = TestClient(app)
 

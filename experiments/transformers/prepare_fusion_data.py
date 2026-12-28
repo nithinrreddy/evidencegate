@@ -2,8 +2,8 @@ import numpy as np
 import pandas as pd
 
 from pathlib import Path
-from baseline import calculate_features
-from v2_dataset import load_data
+from classical.baseline import calculate_features
+from experiments.transformers.v2_dataset import load_data
 
 
 def add_evidence_features(df):
