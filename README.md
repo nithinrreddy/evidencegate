@@ -217,6 +217,3 @@ python -m pytest tests -q
 - The end-to-end Qwen pipeline has been functionally tested,
   but its hallucination detection performance has not yet
   been established on a separate benchmark.
-
-This is a learning and research project, not a production
-fact-checking system.
